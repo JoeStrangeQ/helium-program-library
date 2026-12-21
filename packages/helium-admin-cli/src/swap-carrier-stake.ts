@@ -75,13 +75,14 @@ export async function run(args: any = process.argv) {
       .accountsPartial({
         carrier,
         updateAuthority: carrierAcc.updateAuthority,
-        newStakeSource: getAssociatedTokenAddressSync(HNT_MINT, authority),
+        newStakeSource: getAssociatedTokenAddressSync(HNT_MINT, authority, true),
         originalStakeDestination: getAssociatedTokenAddressSync(
           MOBILE_MINT,
-          authority
+          authority,
+          true
         ),
-        originalStake: getAssociatedTokenAddressSync(MOBILE_MINT, carrier),
-        newEscrow: getAssociatedTokenAddressSync(HNT_MINT, carrier),
+        originalStake: getAssociatedTokenAddressSync(MOBILE_MINT, carrier, true),
+        newEscrow: getAssociatedTokenAddressSync(HNT_MINT, carrier, true),
         dntMint: MOBILE_MINT,
         hntMint: HNT_MINT,
       })

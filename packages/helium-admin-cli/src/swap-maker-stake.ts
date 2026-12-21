@@ -60,13 +60,14 @@ export async function run(args: any = process.argv) {
       .accountsPartial({
         maker,
         updateAuthority: authority,
-        newStakeSource: getAssociatedTokenAddressSync(HNT_MINT, authority),
+        newStakeSource: getAssociatedTokenAddressSync(HNT_MINT, authority, true),
         originalStakeDestination: getAssociatedTokenAddressSync(
           MOBILE_MINT,
-          authority
+          authority,
+          true
         ),
-        originalStake: getAssociatedTokenAddressSync(MOBILE_MINT, maker),
-        newEscrow: getAssociatedTokenAddressSync(HNT_MINT, maker),
+        originalStake: getAssociatedTokenAddressSync(MOBILE_MINT, maker, true),
+        newEscrow: getAssociatedTokenAddressSync(HNT_MINT, maker, true),
         dntMint: MOBILE_MINT,
         hntMint: HNT_MINT,
       })

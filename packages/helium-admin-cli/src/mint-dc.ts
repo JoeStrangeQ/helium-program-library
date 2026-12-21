@@ -52,7 +52,7 @@ export async function run(args: any = process.argv) {
   const destination = new PublicKey(
     argv.destination || provider.wallet.publicKey.toString()
   );
-  const destAta = await getAssociatedTokenAddress(dcKey, destination);
+  const destAta = await getAssociatedTokenAddress(dcKey, destination, true);
   let preBalance = 0;
   try {
     preBalance = (
